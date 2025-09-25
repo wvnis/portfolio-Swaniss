@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wvnis.github.io/portfolio-Swaniss/sitemap.xml

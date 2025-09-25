@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projets — Waniss SAGGAL</title>
+  <meta name="description" content="Projets SISR : supervision (NetWatch Lite), convertisseur IP↔CIDR, visualisation réseau en SVG, scripts bash.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader" class="loader" aria-live="polite" aria-busy="true">
+    <div class="logo-loader">SW</div>
+    <p class="muted">Chargement…</p>
+  </div>
+
+  <!-- Header -->
+  <header class="nav">
+    <div class="container wrap">
+      <a class="brand" href="index.html">SAGGAL Waniss</a>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="projet.html" aria-current="page">Projet</a>
+        <a href="contact.html">Contact</a>
+        <label class="switch">
+          <input type="checkbox" id="themeToggle"><span class="slider"></span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main class="container hero fade-in">
+    <h1 class="gradient-text">Mes Projets</h1>
+    <p class="muted" style="max-width:720px">
+      Voici une sélection de projets réalisés dans le cadre de mon BTS SIO SISR : outils réseau, supervision, automatisation et développement web.
+    </p>
+  </main>
+
+  <!-- Projets (Carrousel) -->
+  <section class="container reveal" style="overflow:visible">
+    <div class="carousel" id="projCarousel" data-autoplay="true" data-interval="4000">
+      <div class="carousel-head">
+        <h2 style="margin:0">Projets</h2>
+        <div class="carousel-nav">
+          <button class="btn-ghost round" data-dir="prev" aria-label="Précédent">‹</button>
+          <button class="btn-ghost round" data-dir="next" aria-label="Suivant">›</button>
+        </div>
+      </div>
+
+      <div class="carousel-track" role="region" aria-label="Carrousel des projets">
+        <article class="card slide">
+          <h3 style="margin:0 0 6px">NetWatch Lite</h3>
+          <p class="muted">Mini-outil de supervision : statut services, incidents, uptime.</p>
+          <div class="badges" style="margin:10px 0">
+            <span class="chip">JS</span><span class="chip">UI</span><span class="chip">Supervision</span>
+          </div>
+          <div class="actions"><a class="btn" href="#netwatch">Voir</a></div>
+        </article>
+
+        <article class="card slide">
+          <h3 style="margin:0 0 6px">Convertisseur IP ↔ CIDR</h3>
+          <p class="muted">Calcul réseau/broadcast/1ʳᵉ/dernière IP, nb d’hôtes.</p>
+          <div class="badges" style="margin:10px 0">
+            <span class="chip">Réseau</span><span class="chip">JavaScript</span>
+          </div>
+          <div class="actions"><a class="btn" href="#convertisseur">Voir</a></div>
+        </article>
+
+        <article class="card slide">
+          <h3 style="margin:0 0 6px">Visualisation réseau</h3>
+          <p class="muted">Topologie pyramide + liaisons SVG, chemins client→serveur/DNS.</p>
+          <div class="badges" style="margin:10px 0">
+            <span class="chip">UI</span><span class="chip">SVG</span>
+          </div>
+          <div class="actions"><a class="btn" href="#visualisation">Voir</a></div>
+        </article>
+
+        <article class="card slide">
+          <h3 style="margin:0 0 6px">Landing Portfolio</h3>
+          <p class="muted">Ce site : HTML/CSS/JS, mode dark/light, responsive.</p>
+          <div class="badges" style="margin:10px 0">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span>
+          </div>
+          <div class="actions"><a class="btn" href="index.html">Voir</a></div>
+        </article>
+
+        <article class="card slide">
+          <h3 style="margin:0 0 6px">Script Backup (Bash)</h3>
+          <p class="muted">Sauvegarde + rotation + log. (En cours)</p>
+          <div class="badges" style="margin:10px 0">
+            <span class="chip">Linux</span><span class="chip">Bash</span>
+          </div>
+          <div class="actions"><button class="btn" disabled>À venir</button></div>
+        </article>
+      </div>
+      <div class="carousel-dots" aria-label="Navigation des slides"></div>
+    </div>
+  </section>
+
+  <!-- Zone Détaillée : NetWatch -->
+  <section class="container reveal" style="margin-top:60px">
+    <h2 id="netwatch" class="gradient-text">Projet Vedette : NetWatch Lite</h2>
+    <p id="clock" class="muted"></p>
+    <p><strong>Uptime global :</strong> <span id="uptime">100%</span></p>
+
+    <div id="services" class="grid grid-3"></div>
+    <div class="actions" style="margin-top:16px">
+      <button class="btn" id="simulateDown" type="button">Simuler une panne</button>
+    </div>
+    <div class="card" style="margin-top:24px">
+      <h3>Journal d’incidents</h3>
+      <ul id="incidentLog"></ul>
+    </div>
+
+    <!-- Convertisseur -->
+    <article class="card" id="convertisseur" style="margin-top:40px">
+      <h3>Convertisseur IP & CIDR</h3>
+      <label>Adresse IP
+        <input id="ipIn" type="text" placeholder="ex: 192.168.1.10">
+      </label>
+      <label>Masque
+        <input id="maskIn" type="text" placeholder="ex: 255.255.255.0">
+      </label>
+      <div class="actions">
+        <button class="btn" id="btnConv" type="button">Convertir</button>
+        <button class="btn btn-ghost" id="btnClearConv" type="button">Effacer</button>
+      </div>
+      <pre id="convOut" class="out"></pre>
+    </article>
+
+    <!-- Visualisation -->
+    <article class="card" id="visualisation" style="margin-top:40px">
+      <h3>Visualisation réseau (clic pour infos)</h3>
+
+      <div class="actions" style="margin-bottom:10px">
+        <button class="btn" id="btnPathSrv" type="button">Chemin Client → Serveur</button>
+        <button class="btn" id="btnPathDns" type="button">Chemin Client → DNS</button>
+        <button class="btn btn-ghost" id="btnResetTopo" type="button">Réinitialiser</button>
+      </div>
+
+      <!-- TOPO PYRAMIDE (SVG + NŒUDS) -->
+      <div class="topo-wrap">
+        <svg id="topoLines" class="topo-lines"></svg>
+
+        <div id="topology" class="topo pyramid">
+          <!-- Rang 1 -->
+          <button class="node pc"  data-id="pc"  data-name="PC Client"  data-info="Poste utilisateur 192.168.1.10">
+            <span class="ico"><i class="fa-solid fa-desktop" style="color:var(--muted); font-size:22px"></i></span><span class="title">PC</span><span class="sub">192.168.1.10</span><span class="dot"></span>
+          </button>
+
+          <!-- Rang 2 -->
+          <button class="node sw"  data-id="sw"  data-name="Switch"     data-info="L2, VLAN 10">
+            <span class="ico"><i class="fa-solid fa-network-wired" style="color:var(--muted); font-size:22px"></i></span><span class="title">SW</span><span class="sub">VLAN 10</span><span class="dot"></span>
+          </button>
+          <button class="node r1"  data-id="r1"  data-name="Routeur R1" data-info="Passerelle 192.168.1.1">
+            <span class="ico"><i class="fa-solid fa-wifi" style="color:var(--muted); font-size:22px"></i></span><span class="title">R1</span><span class="sub">192.168.1.1</span><span class="dot"></span>
+          </button>
+          <button class="node fw"  data-id="fw"  data-name="Firewall"   data-info="Filtrage L3/L4">
+            <span class="ico"><i class="fa-solid fa-shield-halved" style="color:var(--muted); font-size:22px"></i></span><span class="title">FW</span><span class="sub">ACL</span><span class="dot"></span>
+          </button>
+
+          <!-- Rang 3 -->
+          <button class="node srv" data-id="srv" data-name="Serveur Web" data-info="192.168.1.20 (HTTP)">
+            <span class="ico"><i class="fa-solid fa-server" style="color:var(--muted); font-size:22px"></i></span><span class="title">SRV</span><span class="sub">HTTP</span><span class="dot"></span>
+          </button>
+          <button class="node dns" data-id="dns" data-name="Serveur DNS" data-info="10.0.0.53 (Resolver)">
+            <span class="ico"><i class="fa-solid fa-globe" style="color:var(--muted); font-size:22px"></i></span><span class="title">DNS</span><span class="sub">10.0.0.53</span><span class="dot"></span>
+          </button>
+          <button class="node db"  data-id="db"  data-name="Base de données" data-info="10.0.0.5 (PostgreSQL)">
+            <span class="ico"><i class="fa-solid fa-database" style="color:var(--muted); font-size:22px"></i></span><span class="title">DB</span><span class="sub">Postgres</span><span class="dot"></span>
+          </button>
+        </div>
+      </div>
+
+      <p id="topoInfo" class="muted" style="margin-top:12px">Astuce : clique un nœud pour voir son rôle.</p>
+    </article>
+  </section>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <span>© 2025 SAGGAL Waniss — <a href="mentions.html">Mentions légales</a></span>
+      <span class="muted" style="display:flex;gap:12px">
+        <a href="contact.html"><i class="fa-solid fa-envelope" style="color:var(--muted); font-size:22px"></i> Email</a>
+        <a href="https://github.com/wvnis" target="_blank" rel="noopener"><i class="fa-brands fa-github" style="color:var(--muted); font-size:22px"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/waniss-saggal-bab193214" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" style="color:var(--muted); font-size:22px"></i> LinkedIn</a>
+      </span>
+    </div>
+  </footer>
+
+  <script defer src="main.js"></script>
+  <script defer src="netwatch.js"></script>
+  <script defer src="labs.js"></script>
+</body>
+</html>

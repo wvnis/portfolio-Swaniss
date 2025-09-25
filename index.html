@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Waniss SAGGAL — BTS SIO SISR — Portfolio</title>
+  <meta name="description" content="Étudiant BTS SIO SISR, je conçois des mini-outils réseau et de supervision. Recherche une alternance : découvrez mes projets et contactez-moi.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader" class="loader" aria-live="polite" aria-busy="true">
+    <div class="logo-loader">SW</div>
+    <p class="muted">Chargement…</p>
+  </div>
+
+  <header class="nav">
+    <div class="container wrap">
+      <a class="brand" href="index.html">SAGGAL Waniss</a>
+      <nav>
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="projet.html">Projet</a>
+        <a href="contact.html">Contact</a>
+        <label class="switch" aria-label="Basculer clair/sombre">
+          <input type="checkbox" id="themeToggle"><span class="slider"></span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container hero fade-in">
+    <h1 class="gradient-text">Étudiant BTS SIO SISR – alternance recherchée</h1>
+    <p class="muted" style="max-width:760px">
+      Je conçois de petits outils réseau et des interfaces claires pour superviser, diagnostiquer et automatiser.
+      Objectif : rejoindre une équipe pour transformer ces prototypes en solutions fiables en production.
+    </p>
+    <div class="actions">
+      <a class="btn" href="projet.html">Voir mes projets</a>
+      <a class="btn btn-ghost" href="cv-waniss.pdf" download>Télécharger mon CV</a>
+    </div>
+  </main>
+
+  <section class="container grid grid-2 reveal">
+    <article class="card">
+      <h2 style="margin-top:0">À propos</h2>
+      <p>Je suis Waniss, passionné par l’admin système/réseau et la supervision. J’aime construire des solutions simples, fiables et sécurisées, documentées proprement.</p>
+      <p class="muted">Objectif : intégrer une équipe en alternance pour mettre en pratique la supervision, l’alerting et l’automatisation.</p>
+    </article>
+    <article class="card">
+      <h2 style="margin-top:0">Compétences</h2>
+      <ul class="skills">
+        <li>HTML / CSS / JavaScript (vanilla)</li>
+        <li>Concepts supervision (uptime, latence, incidents)</li>
+        <li>Réseaux (TCP/IP, ping, HTTP, bases de routage)</li>
+        <li>Linux (notions), Git & GitHub</li>
+      </ul>
+      <div class="tips muted"><i class="fa-regular fa-lightbulb" style="font-size:20px; color:var(--muted)"></i>
+        Astuce : ouvrez “Projet” pour voir le simulateur (pannes, journal, % d’uptime).
+      </div>
+    </article>
+  </section>
+
+  <section class="container stats reveal">
+    <div class="stat"><span class="num" data-count="2">0</span><span class="lbl">ans de BTS SIO</span></div>
+    <div class="stat"><span class="num" data-count="3">0</span><span class="lbl">mini-projets</span></div>
+    <div class="stat"><span class="num" data-count="6">0</span><span class="lbl">outils réseau</span></div>
+    <div class="stat"><span class="num" data-count="100">0</span><span class="lbl">passion <i class="fa-solid fa-laptop" style="color:var(--muted); font-size:15px"></i></span></div>
+  </section>
+
+  <section class="container reveal">
+    <h2 style="margin:0 0 12px">Projets</h2>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3 style="margin-top:0">NetWatch Lite</h3>
+        <p class="muted">Supervision: statut, incidents, uptime en JS pur.</p>
+        <a class="btn" href="projet.html">Voir la démo</a>
+      </article>
+      <article class="card">
+        <h3 style="margin-top:0">Landing Portfolio</h3>
+        <p class="muted">Ce site : stack HTML/CSS/JS, thème dark/light, UX.</p>
+        <a class="btn" href="index.html">Voir</a>
+      </article>
+      <article class="card">
+        <h3 style="margin-top:0">Script Backup Linux</h3>
+        <p class="muted">Automatisation simple (backup/logrotate). (À venir)</p>
+        <button class="btn" disabled>À venir</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="container reveal">
+    <h2 style="margin:0 0 12px">Certifs & Outils</h2>
+    <div class="badges">
+      <span class="chip">Cisco (notions)</span>
+      <span class="chip">Linux</span>
+      <span class="chip">Git/GitHub</span>
+      <span class="chip">VS Code</span>
+      <span class="chip">HTML/CSS/JS</span>
+      <span class="chip">HTTP / Ping</span>
+    </div>
+  </section>
+
+  <section class="container card reveal" style="margin-top:40px; text-align:center">
+    <h2 style="margin:0 0 10px">Disponible en alternance</h2>
+    <p class="muted">Discutons 15 minutes — je vous montre NetWatch Lite et mes idées d’automatisation.</p>
+    <div class="actions" style="justify-content:center">
+      <a class="btn" href="contact.html">Me contacter</a>
+      <a class="btn btn-ghost" href="cv-waniss.pdf" download><i class="fa-regular fa-file" style="color:var(--muted); font-size:22px"></i> Télécharger mon CV</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <span>© 2025 SAGGAL Waniss — <a href="mentions.html">Mentions légales</a></span>
+      <span class="muted" style="display:flex;gap:12px">
+        <a href="contact.html"><i class="fa-solid fa-envelope" style="color:var(--muted); font-size:22px"></i> Email</a>
+        <a href="https://github.com/wvnis" target="_blank" rel="noopener"><i class="fa-brands fa-github" style="color:var(--muted); font-size:22px"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/waniss-saggal-bab193214" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" style="color:var(--muted); font-size:22px"></i> LinkedIn</a>
+      </span>
+    </div>
+  </footer>
+
+  <script defer src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact — Waniss SAGGAL</title>
+  <meta name="description" content="Contactez Waniss SAGGAL (BTS SIO SISR). Formulaire direct relié à l’email, réponse rapide.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Loader -->
+  <div id="loader" class="loader" aria-live="polite" aria-busy="true">
+    <div class="logo-loader">SW</div>
+    <p class="muted">Chargement…</p>
+  </div>
+
+  <header class="nav">
+    <div class="container wrap">
+      <a class="brand" href="index.html">SAGGAL Waniss</a>
+      <nav>
+        <a href="index.html">Accueil</a>
+        <a href="projet.html">Projet</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <label class="switch" aria-label="Basculer clair/sombre">
+          <input type="checkbox" id="themeToggle"><span class="slider"></span>
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container hero fade-in">
+    <h1 class="gradient-text">Contact</h1>
+    <p class="muted">Envoie-moi un message via ce formulaire. Il arrivera directement dans ma boîte mail.</p>
+
+    <form class="card" action="https://formspree.io/f/mzzjzvga" method="POST">
+      <label>Nom
+        <input type="text" name="name" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" required>
+      </label>
+      <label>Message
+        <textarea name="message" rows="5" required></textarea>
+      </label>
+      <button class="btn" type="submit">Envoyer</button>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <span>© 2025 SAGGAL Waniss — <a href="mentions.html">Mentions légales</a></span>
+      <span class="muted" style="display:flex;gap:12px">
+        <a href="contact.html"><i class="fa-solid fa-envelope" style="color:var(--muted); font-size:22px"></i> Email</a>
+        <a href="https://github.com/wvnis" target="_blank" rel="noopener"><i class="fa-brands fa-github" style="color:var(--muted); font-size:22px"></i> GitHub</a>
+        <a href="https://www.linkedin.com/in/waniss-saggal-bab193214" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" style="color:var(--muted); font-size:22px"></i> LinkedIn</a>
+      </span>
+    </div>
+  </footer>
+
+  <script defer src="main.js"></script>
+</body>
+</html>
